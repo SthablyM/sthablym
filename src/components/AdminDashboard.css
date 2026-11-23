@@ -309,3 +309,75 @@
   color: #101E36;
   text-decoration: underline;
 }
+/* Business enquiry image previews */
+
+.enquiry-image-previews {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 15px;
+}
+
+.enquiry-image-preview {
+  width: 160px;
+  padding: 10px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.enquiry-image-preview img {
+  width: 100%;
+  height: 120px;
+  object-fit: contain;
+  display: block;
+  border-radius: 6px;
+  background: #f5f5f5;
+}
+
+.enquiry-image-preview p {
+  font-size: 12px;
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
+
+.enquiry-image-preview .attachment-download {
+  display: inline-block;
+  font-size: 12px;
+}
+/* PRIVATE WORKSPACE ACCESS */
+
+.admin-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.workspace-access-button {
+  padding: 12px 20px;
+  background: #172554;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.workspace-access-button:hover {
+  background: #1e40af;
+}
+
+@media (max-width: 650px) {
+  .admin-header-actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .workspace-access-button,
+  .admin-logout-button {
+    width: 100%;
+  }
+}

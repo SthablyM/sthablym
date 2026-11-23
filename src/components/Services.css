@@ -152,3 +152,138 @@
     padding: 28px;
   }
 }
+
+/* INDIVIDUAL POSTER STYLES: DESIGNS 7–16 */
+
+.poster-preview-7 {
+  background: #FFF0F3;
+  border: 3px dashed #E76B91;
+  color: #9C315B;
+}
+
+.poster-preview-7 h4 {
+  color: #C43D70;
+  font-size: 30px;
+}
+
+.poster-preview-8 {
+  background: #18264A;
+  color: #FFFFFF;
+}
+
+.poster-preview-8 h4 {
+  color: #E6C77A;
+}
+
+.poster-preview-8 p {
+  color: #FFFFFF;
+}
+
+.poster-preview-8 strong {
+  background: #E6C77A;
+  color: #18264A;
+}
+
+.poster-preview-9 {
+  background: #FFF9F4;
+  border: 2px solid #C69A83;
+}
+
+.poster-preview-9 h4 {
+  color: #986D64;
+  font-family: Georgia, serif;
+}
+
+.poster-preview-10 {
+  background: #17243A;
+  color: #FFFFFF;
+}
+
+.poster-preview-10 h4 {
+  color: #F3D47A;
+}
+
+.poster-preview-10 p {
+  color: #FFFFFF;
+}
+
+.poster-preview-11 {
+  background: #EAF5FF;
+  border: 3px solid #5A9BCF;
+}
+
+.poster-preview-11 h4 {
+  color: #24608E;
+}
+
+.poster-preview-12 {
+  background: #FFF1DD;
+  border: 3px solid #D97732;
+}
+
+.poster-preview-12 h4 {
+  color: #B94F20;
+}
+
+.poster-preview-13 {
+  background: #172B35;
+  color: #FFFFFF;
+}
+
+.poster-preview-13 h4 {
+  color: #79D7CE;
+}
+
+.poster-preview-13 p {
+  color: #FFFFFF;
+}
+
+.poster-preview-13 strong {
+  background: #79D7CE;
+  color: #172B35;
+}
+
+.poster-preview-14 {
+  background: #EAF0FA;
+  border: 2px solid #587DA9;
+}
+
+.poster-preview-14 h4 {
+  color: #253F69;
+}
+
+.poster-preview-15 {
+  background: #202C3C;
+  color: #FFFFFF;
+}
+
+.poster-preview-15 h4 {
+  color: #B8D2F0;
+}
+
+.poster-preview-15 p {
+  color: #FFFFFF;
+}
+
+.poster-preview-16 {
+  background: #E5F3E8;
+  border: 3px solid #4C9661;
+}
+
+.poster-preview-16 h4 {
+  color: #24633A;
+}
+
+/* POSTER SYMBOL AND LABEL */
+
+.new-poster-symbol {
+  font-size: 35px;
+  margin-bottom: 15px;
+}
+
+.new-poster-preview small {
+  margin-top: 18px;
+  color: #687386;
+  font-size: 8px;
+  letter-spacing: 2px;
+}

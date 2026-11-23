@@ -1,4 +1,61 @@
-/* POSTER STUDIO HEADING */
+
+.poster-studio,
+.poster-studio * {
+  box-sizing: border-box;
+}
+
+.poster-studio {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 55px clamp(20px, 5%, 64px);
+  background: #FFFFFF;
+  color: #17243A;
+  font-family: inherit;
+}
+
+.poster-intro > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.poster-intro p {
+  width: 100%;
+}
+
+.poster-button {
+  flex-shrink: 0;
+  padding: 14px 22px;
+  border-radius: 5px;
+  background: #17243A;
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.poster-button:hover {
+  background: #587DA9;
+}
+
+/* MOBILE INTRODUCTION */
+
+@media (max-width: 650px) {
+  .poster-studio {
+    padding: 55px 5%;
+  }
+
+  .poster-intro {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .poster-heading {
+    margin-bottom: 45px;
+  }
+}
+
 .poster-heading {
   max-width: 720px;
   margin: 0 auto 55px;
@@ -63,11 +120,21 @@
 .poster-categories {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 28px;
+  gap: 32px;
 }
 
 .poster-category {
   min-width: 0;
+  padding: 12px;
+  background: #FFFFFF;
+  border: 1px solid #E8ECF2;
+  border-radius: 14px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.poster-category:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(16, 30, 54, 0.10);
 }
 
 .poster-placeholder {
@@ -78,7 +145,7 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  border-radius: 8px;
+  border-radius: 10px;
   background: #EAF0FA;
 }
 
@@ -141,19 +208,30 @@
   padding: 17px 2px;
 }
 
+.poster-card-info {
+  padding: 20px 8px 10px;
+}
+
 .poster-card-category {
-  margin-bottom: 7px;
+  margin-bottom: 9px;
   color: #587DA9;
-  font-size: 11px;
-  font-weight: 600;
+  font-size: 10px;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 1.3px;
 }
 
 .poster-card-info h3 {
-  margin-bottom: 8px;
+  margin-bottom: 10px;
   color: #101E36;
-  font-size: 18px;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.4;
+  transition: color 0.2s ease;
+}
+
+.poster-category:hover .poster-card-info h3 {
+  color: #587DA9;
 }
 
 .poster-card-info > p:not(.poster-card-category) {
@@ -202,28 +280,443 @@
   margin-top: 18px;
 }
 
+.poster-purchase-options {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin-top: 20px;
+}
+
 .poster-purchase-options a {
   display: block;
   text-decoration: none;
   text-align: center;
-  padding: 12px 16px;
+  padding: 14px 16px;
   border-radius: 8px;
   font-size: 13px;
-  font-weight: 600;
-  transition: 0.2s ease;
+  font-weight: 700;
+  transition: all 0.25s ease;
 }
 
 .poster-purchase-options a:first-child {
-  background: #101E36;
+  background: #17243A;
   color: #FFFFFF;
 }
 
 .poster-purchase-options a:last-child {
   background: #EAF1FC;
-  color: #101E36;
+  color: #17243A;
+  border: 1px solid #DCE5F2;
 }
 
 .poster-purchase-options a:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px);
+  box-shadow: 0 5px 14px rgba(16, 30, 54, 0.12);
+}
+
+/* KIDS FESTIVAL POSTER */
+
+.poster-design-4 {
+  background: #FCE9B8;
+  padding: 22px;
+}
+
+.kids-festival-preview {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  padding: 25px 12px;
+  background: #FFF9EC;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  color: #25345B;
+}
+
+.kids-festival-brand {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.kids-festival-decoration {
+  display: flex;
+  gap: 30px;
+  margin: 20px 0;
+  color: #F29B38;
+  font-size: 24px;
+}
+
+.kids-festival-preview h4 {
+  margin: 0;
+  font-size: clamp(30px, 4vw, 45px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -1px;
+}
+
+.kids-festival-preview h4 span {
+  display: block;
+  color: #E76B55;
+}
+
+.kids-festival-tagline {
+  margin: 18px 0;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.kids-festival-activities {
+  padding: 9px 12px;
+  background: #F5C95D;
+  border-radius: 30px;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.kids-festival-details {
+  display: flex;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.kids-festival-details div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 9px;
+}
+
+.kids-festival-details strong {
+  color: #E76B55;
+  letter-spacing: 1px;
+}
+
+.kids-festival-venue {
+  margin-top: 18px;
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+.poster-workspace-access {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin: 35px 0;
+  padding: 25px;
+  background: #F5F7FA;
+  border: 1px solid #E7EAF0;
+  border-radius: 12px;
+}
+
+.poster-workspace-access h3 {
+  margin: 0 0 8px;
+  color: #17243A;
+}
+
+.poster-workspace-access p {
+  margin: 0;
+  color: #778194;
+  font-size: 14px;
+}
+
+.poster-workspace-access button {
+  padding: 13px 20px;
+  background: #17243A;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.poster-workspace-access button:hover {
+  background: #304D75;
+}
+
+@media (max-width: 600px) {
+  .poster-workspace-access {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .poster-workspace-access button {
+    width: 100%;
+  }
+}
+.reset-poster-button {
+  width: 100%;
+  margin-top: 10px;
+  padding: 13px 18px;
+  background: #FFFFFF;
+  color: #17243A;
+  border: 1px solid #D9DEE7;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.reset-poster-button:hover {
+  background: #F1F3F6;
+  border-color: #17243A;
+}
+
+/* NEW POSTER DESIGN BACKGROUNDS */
+
+.poster-design-7 {
+  background: #FCE4EC;
+}
+
+.poster-design-8 {
+  background: #E8EAF6;
+}
+
+.poster-design-9 {
+  background: #F5EDE5;
+}
+
+.poster-design-10 {
+  background: #E8EAF6;
+}
+
+.poster-design-11 {
+  background: #E3F2FD;
+}
+
+.poster-design-12 {
+  background: #FFF3E0;
+}
+
+.poster-design-13 {
+  background: #E0F2F1;
+}
+
+.poster-design-14 {
+  background: #E8EAF6;
+}
+
+.poster-design-15 {
+  background: #ECEFF1;
+}
+
+.poster-design-16 {
+  background: #E8F5E9;
+}
+
+/* INDIVIDUAL POSTER PREVIEW STYLES */
+
+.new-poster-preview {
+  width: 86%;
+  min-height: 78%;
+  padding: 25px 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: #FFFFFF;
+  border-radius: 8px;
+  box-shadow: 0 8px 25px rgba(16, 30, 54, 0.12);
+}
+
+.new-poster-preview span {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  color: #587DA9;
+}
+
+.new-poster-preview h4 {
+  margin: 28px 0 12px;
+  color: #17243A;
+  font-size: clamp(22px, 2.5vw, 32px);
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.new-poster-preview p {
+  color: #687386;
+  font-size: 10px;
+  line-height: 1.6;
+  letter-spacing: 1px;
+}
+
+.new-poster-preview strong {
+  margin-top: 22px;
+  padding: 9px 15px;
+  background: #17243A;
+  color: #FFFFFF;
+  border-radius: 30px;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+/* POSTER DESIGNS 17–26 */
+.poster-design-17 { background: #E8E1E1; }
+.poster-design-18 { background: #FCE4EC; }
+.poster-design-19 { background: #F3E5F5; }
+.poster-design-20 { background: #FCE4EC; }
+.poster-design-21 { background: #FFF3E0; }
+.poster-design-22 { background: #E3F2FD; }
+.poster-design-23 { background: #E8F5E9; }
+.poster-design-24 { background: #E0F2F1; }
+.poster-design-25 { background: #ECEFF1; }
+.poster-design-26 { background: #E3F2FD; }
+/* Funeral & Memorial */
+.poster-preview-17 {
+  background: #242424;
+  border: 2px solid #C0C0C0;
+}
+.poster-preview-17 h4,
+.poster-preview-17 p,
+.poster-preview-17 span,
+.poster-preview-17 small {
+  color: #FFFFFF;
+}
+.poster-preview-17 strong {
+  background: #C0C0C0;
+  color: #242424;
+}
+
+/* Baby Shower */
+.poster-preview-18 {
+  background: #FFF0F5;
+}
+.poster-preview-18 h4 { color: #B76E79; }
+.poster-preview-18 strong { background: #B76E79; }
+
+/* Bridal Shower */
+.poster-preview-19 {
+  background: #F8F0E8;
+  border: 2px solid #D8A7A7;
+}
+.poster-preview-19 h4 { color: #9C5968; }
+.poster-preview-19 strong { background: #9C5968; }
+
+/* Valentine Specials */
+.poster-preview-20 {
+  background: #8B0000;
+}
+.poster-preview-20 h4,
+.poster-preview-20 p,
+.poster-preview-20 span,
+.poster-preview-20 small {
+  color: #FFFFFF;
+}
+.poster-preview-20 strong {
+  background: #FFFFFF;
+  color: #8B0000;
+}
+
+/* Mother's Day */
+.poster-preview-21 {
+  background: #FFE4E8;
+}
+.poster-preview-21 h4 { color: #A83F62; }
+.poster-preview-21 strong { background: #A83F62; }
+
+/* Father's Day */
+.poster-preview-22 {
+  background: #172B4D;
+}
+.poster-preview-22 h4,
+.poster-preview-22 p,
+.poster-preview-22 span,
+.poster-preview-22 small {
+  color: #FFFFFF;
+}
+.poster-preview-22 strong {
+  background: #D4AF37;
+  color: #172B4D;
+}
+
+/* Cleaning Services */
+.poster-preview-23 {
+  background: #EAF7FF;
+}
+.poster-preview-23 h4 { color: #087CA7; }
+.poster-preview-23 strong { background: #087CA7; }
+
+/* Plumbing & Electrical */
+.poster-preview-24 {
+  background: #FFF8E1;
+  border: 2px solid #1565C0;
+}
+.poster-preview-24 h4 { color: #1565C0; }
+.poster-preview-24 strong {
+  background: #F9A825;
+  color: #17243A;
+}
+
+/* Construction Services */
+.poster-preview-25 {
+  background: #263238;
+}
+.poster-preview-25 h4,
+.poster-preview-25 p,
+.poster-preview-25 span,
+.poster-preview-25 small {
+  color: #FFFFFF;
+}
+.poster-preview-25 strong {
+  background: #F57C00;
+  color: #FFFFFF;
+}
+
+/* Transport & Delivery */
+.poster-preview-26 {
+  background: #E8F5E9;
+}
+.poster-preview-26 h4 { color: #1B5E20; }
+.poster-preview-26 strong { background: #1B5E20; }
+/* POSTER STUDIO MOBILE INTRO FIX */
+@media (max-width: 650px) {
+  .poster-intro {
+    width: 100%;
+    max-width: 100%;
+    margin: 35px auto;
+    padding: 0 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 20px;
+  }
+
+  .poster-intro > div {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .poster-intro h3 {
+    margin-bottom: 12px;
+    font-size: 22px;
+    line-height: 1.4;
+  }
+
+  .poster-intro p {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    font-size: 15px;
+    line-height: 1.7;
+    text-align: center;
+    overflow-wrap: break-word;
+  }
+
+  .poster-intro .poster-button {
+    max-width: 100%;
+    text-align: center;
+    white-space: normal;
+  }
 }
 

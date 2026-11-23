@@ -9,7 +9,7 @@ import CustomPosterForm from './components/CustomPosterForm'
 import BusinessEnquiryForm from './components/BusinessEnquiryForm'
 import AdminDashboard from './components/AdminDashboard'
 import AdminLogin from './components/AdminLogin'
-
+import PosterEditor from './components/PosterEditor'
 import './App.css'
 
 function App() {
@@ -38,12 +38,14 @@ function App() {
   }
 }
 
-  const isAdminRoute =
-    window.location.pathname.replace(/\/+$/, '') === '/admin'
+const currentPath = window.location.pathname.replace(/\/+$/, '')
 
+const isAdminRoute = currentPath === '/admin'
+const isWorkspaceRoute = currentPath === '/workspace'
+const isProtectedRoute = isAdminRoute || isWorkspaceRoute
   // Check whether an administrator is already logged in
   useEffect(() => {
-    if (!isAdminRoute) {
+    if (!isProtectedRoute) {
       setCheckingSession(false)
       return
     }
@@ -70,29 +72,34 @@ function App() {
     }
 
     checkAdminSession()
-  }, [isAdminRoute])
+  }, [isProtectedRoute])
 
   // Admin login screen and dashboard
-  if (isAdminRoute) {
+  // Protected administrator pages
+if (isProtectedRoute) {
 
-    if (checkingSession) {
-      return (
-        <div className="admin-loading">
-          Checking administrator access...
-        </div>
-      )
-    }
-
-    if (!adminUser) {
-      return (
-        <AdminLogin
-          onLogin={(username) => setAdminUser(username)}
-        />
-      )
-    }
-
-    return <AdminDashboard onLogout={handleAdminLogout} />
+  if (checkingSession) {
+    return (
+      <div className="admin-loading">
+        Checking administrator access...
+      </div>
+    )
   }
+
+  if (!adminUser) {
+    return (
+      <AdminLogin
+        onLogin={(username) => setAdminUser(username)}
+      />
+    )
+  }
+
+  if (isWorkspaceRoute) {
+    return <PosterEditor />
+  }
+
+  return <AdminDashboard onLogout={handleAdminLogout} />
+}
 
   // Normal public website
   return (

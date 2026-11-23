@@ -1,4 +1,3 @@
-
 import sqlite3
 from pathlib import Path
 
@@ -15,7 +14,7 @@ def get_db_connection():
 def create_tables():
     connection = get_db_connection()
 
-    # Customer orders
+    # Customer poster orders
     connection.execute("""
         CREATE TABLE IF NOT EXISTS orders (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -58,10 +57,37 @@ def create_tables():
         )
     """)
 
+    # Business enquiries
+    connection.execute("""
+        CREATE TABLE IF NOT EXISTS enquiries (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            customer_name TEXT NOT NULL,
+            email TEXT NOT NULL,
+            phone TEXT,
+            business_name TEXT,
+            service TEXT NOT NULL,
+            message TEXT NOT NULL,
+            budget  TEXT,
+            status TEXT NOT NULL DEFAULT 'New',
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )
+    """)
+
+        # Safely add budget column to existing enquiries table
+    enquiry_columns = connection.execute(
+        "PRAGMA table_info(enquiries)"
+    ).fetchall()
+
+    column_names = [column["name"] for column in enquiry_columns]
+
+    if "budget" not in column_names:
+        connection.execute(
+            "ALTER TABLE enquiries ADD COLUMN budget TEXT"
+        )
+
     connection.commit()
     connection.close()
 
-
 if __name__ == "__main__":
     create_tables()
-    print("STHABLYM database and attachment tables created successfully!")
+    print("STHABLYM database tables created successfully!")

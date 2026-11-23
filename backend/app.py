@@ -89,7 +89,30 @@ ALLOWED_EXTENSIONS = {
 UPLOAD_FOLDER.mkdir(exist_ok=True)
 
 create_tables()
+# Create a separate table for business enquiry images
+def create_enquiry_attachments_table():
+    connection = get_db_connection()
 
+    try:
+        connection.execute("""
+            CREATE TABLE IF NOT EXISTS enquiry_attachments (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                enquiry_id INTEGER NOT NULL,
+                original_filename TEXT NOT NULL,
+                stored_filename TEXT NOT NULL,
+                uploaded_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                FOREIGN KEY (enquiry_id)
+                    REFERENCES enquiries(id)
+                    ON DELETE CASCADE
+            )
+        """)
+
+        connection.commit()
+
+    finally:
+        connection.close()
+
+create_enquiry_attachments_table()
 
 def allowed_file(filename):
     return (
@@ -213,6 +236,146 @@ def health_check():
     })
 
 
+# --------------------------------------------------
+# CUSTOMER BUSINESS ENQUIRY SUBMISSION
+# PUBLIC ROUTE - CUSTOMERS DO NOT NEED TO LOG IN
+# --------------------------------------------------
+
+@app.route("/api/enquiries", methods=["POST"])
+def create_enquiry():
+
+    data = request.form
+
+    required_fields = [
+        "customer_name",
+        "email",
+        "phone",
+        "service",
+        "message"
+    ]
+
+    for field in required_fields:
+        value = data.get(field)
+
+        if not isinstance(value, str) or not value.strip():
+            return jsonify({
+                "error": f"{field} is required."
+            }), 400
+
+    customer_name = data.get("customer_name", "").strip()
+    email = data.get("email", "").strip()
+    phone = data.get("phone", "").strip()
+    business_name = data.get("business_name", "").strip()
+    service = data.get("service", "").strip()
+    message = data.get("message", "").strip()
+    budget = data.get("budget", "").strip()
+
+    # Get all uploaded images
+    uploaded_files = request.files.getlist("references")
+
+    allowed_image_extensions = {"png", "jpg", "jpeg", "webp"}
+
+    # Validate image formats before saving the enquiry
+    for file in uploaded_files:
+        if not file or not file.filename:
+            continue
+
+        if "." not in file.filename:
+            return jsonify({
+                "error": "One of your images has an invalid file format."
+            }), 400
+
+        extension = file.filename.rsplit(".", 1)[1].lower()
+
+        if extension not in allowed_image_extensions:
+            return jsonify({
+                "error": "Only PNG, JPG and WebP images are allowed."
+            }), 400
+
+    connection = get_db_connection()
+    saved_files = []
+
+    try:
+        cursor = connection.execute("""
+            INSERT INTO enquiries (
+                customer_name,
+                email,
+                phone,
+                business_name,
+                service,
+                message,
+                budget
+            )
+            VALUES (?, ?, ?, ?, ?, ?, ?)
+        """, (
+            customer_name,
+            email,
+            phone,
+            business_name,
+            service,
+            message,
+            budget
+        ))
+
+        enquiry_id = cursor.lastrowid
+
+        # Save each image and link it to this enquiry
+        for file in uploaded_files:
+            if not file or not file.filename:
+                continue
+
+            original_filename = file.filename
+            safe_filename = secure_filename(original_filename)
+
+            stored_filename = (
+                f"{uuid.uuid4().hex}_{safe_filename}"
+            )
+
+            file_path = UPLOAD_FOLDER / stored_filename
+            file.save(file_path)
+
+            saved_files.append(file_path)
+
+            connection.execute("""
+                INSERT INTO enquiry_attachments (
+                    enquiry_id,
+                    original_filename,
+                    stored_filename
+                )
+                VALUES (?, ?, ?)
+            """, (
+                enquiry_id,
+                original_filename,
+                stored_filename
+            ))
+
+        connection.commit()
+
+        return jsonify({
+            "message": "Your enquiry has been received successfully.",
+            "enquiry_id": enquiry_id,
+            "status": "New"
+        }), 201
+
+    except Exception:
+        connection.rollback()
+
+        # Remove uploaded files if saving the enquiry failed
+        for file_path in saved_files:
+            try:
+                if file_path.exists():
+                    file_path.unlink()
+            except OSError:
+                app.logger.exception("Could not remove uploaded file.")
+
+        app.logger.exception("Could not save business enquiry.")
+
+        return jsonify({
+            "error": "We could not save your enquiry. Please try again."
+        }), 500
+
+    finally:
+        connection.close()
 
 # --------------------------------------------------
 # CUSTOMER POSTER ORDER SUBMISSION
@@ -559,6 +722,201 @@ def download_attachment(attachment_id):
         as_attachment=True,
         download_name=attachment["original_filename"]
     )
+
+# --------------------------------------------------
+# PROTECTED BUSINESS ENQUIRY IMAGE PREVIEW
+# --------------------------------------------------
+
+@app.route(
+    "/api/admin/enquiry-attachments/<int:attachment_id>/preview",
+    methods=["GET"]
+)
+@admin_required
+def preview_enquiry_attachment(attachment_id):
+
+    connection = get_db_connection()
+
+    try:
+        attachment = connection.execute("""
+            SELECT stored_filename
+            FROM enquiry_attachments
+            WHERE id = ?
+        """, (attachment_id,)).fetchone()
+
+    finally:
+        connection.close()
+
+    if not attachment:
+        return jsonify({
+            "error": "Enquiry attachment not found."
+        }), 404
+
+    file_path = UPLOAD_FOLDER / attachment["stored_filename"]
+
+    if not file_path.is_file():
+        return jsonify({
+            "error": "The requested image is unavailable."
+        }), 404
+
+    return send_from_directory(
+        UPLOAD_FOLDER,
+        attachment["stored_filename"],
+        as_attachment=False
+    )
+
+# --------------------------------------------------
+# PROTECTED BUSINESS ENQUIRY ATTACHMENT DOWNLOAD
+# --------------------------------------------------
+
+@app.route(
+    "/api/admin/enquiry-attachments/<int:attachment_id>",
+    methods=["GET"]
+)
+@admin_required
+def download_enquiry_attachment(attachment_id):
+
+    connection = get_db_connection()
+
+    try:
+        attachment = connection.execute("""
+            SELECT stored_filename, original_filename
+            FROM enquiry_attachments
+            WHERE id = ?
+        """, (attachment_id,)).fetchone()
+
+    finally:
+        connection.close()
+
+    if not attachment:
+        return jsonify({
+            "error": "Enquiry attachment not found."
+        }), 404
+
+    file_path = UPLOAD_FOLDER / attachment["stored_filename"]
+
+    if not file_path.is_file():
+        return jsonify({
+            "error": "The requested file is unavailable."
+        }), 404
+
+    return send_from_directory(
+        UPLOAD_FOLDER,
+        attachment["stored_filename"],
+        as_attachment=True,
+        download_name=attachment["original_filename"]
+    )
+
+# --------------------------------------------------
+# CUSTOMER BUSINESS ENQUIRIES
+# PROTECTED - ADMINISTRATOR LOGIN REQUIRED
+# --------------------------------------------------
+
+@app.route("/api/enquiries", methods=["GET"])
+@admin_required
+def get_enquiries():
+
+    connection = get_db_connection()
+
+    try:
+        enquiries = connection.execute("""
+            SELECT *
+            FROM enquiries
+            ORDER BY created_at DESC, id DESC
+        """).fetchall()
+
+        results = []
+
+        for enquiry in enquiries:
+            enquiry_data = dict(enquiry)
+
+            attachments = connection.execute("""
+                SELECT
+                    id,
+                    original_filename,
+                    stored_filename,
+                    uploaded_at
+                FROM enquiry_attachments
+                WHERE enquiry_id = ?
+                ORDER BY id ASC
+            """, (enquiry_data["id"],)).fetchall()
+
+            enquiry_data["attachments"] = [
+                dict(attachment) for attachment in attachments
+            ]
+
+            results.append(enquiry_data)
+
+        return jsonify({
+            "total": len(results),
+            "enquiries": results
+        }), 200
+
+    finally:
+        connection.close()
+
+# --------------------------------------------------
+# UPDATE BUSINESS ENQUIRY STATUS
+# PROTECTED - ADMINISTRATOR LOGIN REQUIRED
+# --------------------------------------------------
+
+@app.route("/api/enquiries/<int:enquiry_id>/status", methods=["PATCH"])
+@admin_required
+def update_enquiry_status(enquiry_id):
+
+    data = request.get_json(silent=True) or {}
+    new_status = data.get("status", "").strip()
+
+    allowed_statuses = [
+        "New",
+        "Contacted",
+        "In Progress",
+        "Completed"
+    ]
+
+    if new_status not in allowed_statuses:
+        return jsonify({
+            "error": "Invalid enquiry status."
+        }), 400
+
+    connection = get_db_connection()
+
+    try:
+        enquiry = connection.execute("""
+            SELECT id
+            FROM enquiries
+            WHERE id = ?
+        """, (enquiry_id,)).fetchone()
+
+        if not enquiry:
+            return jsonify({
+                "error": "Enquiry not found."
+            }), 404
+
+        connection.execute("""
+            UPDATE enquiries
+            SET status = ?
+            WHERE id = ?
+        """, (new_status, enquiry_id))
+
+        connection.commit()
+
+        return jsonify({
+            "message": "Enquiry status updated successfully.",
+            "enquiry_id": enquiry_id,
+            "status": new_status
+        }), 200
+
+    except Exception:
+        connection.rollback()
+        app.logger.exception("Could not update enquiry status.")
+
+        return jsonify({
+            "error": "Could not update enquiry status."
+        }), 500
+
+    finally:
+        connection.close()
+
 
 
 # --------------------------------------------------

@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react'
 import './CustomPosterForm.css'
 
@@ -8,6 +7,7 @@ function CustomPosterForm({ selectedDesign }) {
   const [submitting, setSubmitting] = useState(false)
   const [message, setMessage] = useState('')
   const [orderId, setOrderId] = useState(null)
+  const [uploadError, setUploadError] = useState('')
 
   const purchaseType = selectedDesign?.purchaseType || ''
 
@@ -243,13 +243,32 @@ function CustomPosterForm({ selectedDesign }) {
               </label>
 
               <div className="upload-area">
+                {uploadError && (
+                  <p className="form-error">
+                    {uploadError}
+                  </p>
+                )}
                 <input
-                  id="references"
                   type="file"
                   accept="image/png,image/jpeg,image/webp"
                   multiple
                   onChange={(event) => {
-                    setFiles(Array.from(event.target.files || []))
+                    const newFiles = Array.from(event.target.files || [])
+                    const combinedFiles = [...files, ...newFiles]
+                    const totalSize = combinedFiles.reduce(
+                      (total, file) => total + file.size,
+                      0
+                    )
+
+                    if (totalSize > 10 * 1024 * 1024) {
+                      setUploadError('All images together must be 10 MB or less.')
+                      event.target.value = ''
+                      return
+                    }
+
+                    setFiles(combinedFiles)
+                    setUploadError('')
+                    event.target.value = ''
                   }}
                 />
 

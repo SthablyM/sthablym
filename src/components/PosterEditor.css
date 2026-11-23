@@ -1,0 +1,213 @@
+
+.poster-editor {
+  max-width: 1200px;
+  margin: 50px auto;
+  padding: 30px;
+  color: #17243A;
+}
+
+.poster-editor-heading {
+  margin-bottom: 35px;
+}
+
+.poster-editor-heading > p {
+  color: #587DA9;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.poster-editor-heading h2 {
+  margin: 12px 0;
+}
+
+.poster-editor-heading span {
+  color: #778194;
+}
+
+.poster-editor-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+}
+
+.poster-editor-controls {
+  padding: 25px;
+  border: 1px solid #E7EAF0;
+  border-radius: 10px;
+}
+
+.poster-input-group {
+  margin-top: 20px;
+}
+
+.poster-input-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.poster-input-group input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #E1E6EF;
+  border-radius: 6px;
+  outline: none;
+}
+
+.poster-input-group input:focus {
+  border-color: #587DA9;
+}
+
+.poster-editor-preview {
+  padding: 25px;
+  background: #F3F4F6;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.kids-festival-editable {
+  width: 100%;
+  max-width: 350px;
+  min-height: 560px;
+  padding: 30px 22px;
+  background: #FFF9EC;
+  color: #25345B;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+
+.kids-festival-editable > span {
+  font-size: 10px;
+  letter-spacing: 3px;
+  font-weight: 700;
+}
+.kids-festival-editable h2 {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 12px 0;
+  padding: 0;
+  color: #25345B;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 36px;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: 0;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: normal;
+  flex-shrink: 0;
+  text-shadow: none;
+}
+
+.kids-festival-editable > p {
+  font-size: 12px;
+}
+
+.kids-festival-editable strong {
+  padding: 10px;
+  background: #F5C95D;
+  border-radius: 30px;
+  font-size: 10px;
+}
+
+.editable-event-details {
+  display: flex;
+  gap: 25px;
+  font-size: 11px;
+}
+
+.editable-event-details div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.editable-event-details small {
+  color: #E76B55;
+  font-weight: 700;
+}
+
+@media (max-width: 700px) {
+  .poster-editor-layout {
+    grid-template-columns: 1fr;
+  }
+}
+.save-poster-button {
+  width: 100%;
+  margin-top: 15px;
+  padding: 13px 18px;
+  background: #17243A;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.save-poster-button:hover {
+  background: #304D75;
+}
+.download-poster-button {
+  width: 100%;
+  margin-top: 10px;
+  padding: 13px 18px;
+  background: #587DA9;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.download-poster-button:hover {
+  background: #304D75;
+}
+.customer-poster-image {
+  display: block;
+  width: 80%;
+  max-width: 220px;
+  max-height: 110px;
+  object-fit: contain;
+  border-radius: 8px;
+  margin: 8px auto;
+  flex-shrink: 0;
+}
+.poster-input-group input[type="range"] {
+  width: 100%;
+  padding: 0;
+  margin-top: 8px;
+  accent-color: #587DA9;
+  cursor: pointer;
+}
+
+.poster-input-group select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #E1E6EF;
+  border-radius: 6px;
+  background: #FFFFFF;
+  color: #17243A;
+  outline: none;
+  cursor: pointer;
+}
+
+.poster-input-group select:focus {
+  border-color: #587DA9;
+}

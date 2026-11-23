@@ -1,12 +1,88 @@
+
 import { useState } from 'react'
 import './BusinessEnquiryForm.css'
 
 function BusinessEnquiryForm() {
   const [submitted, setSubmitted] = useState(false)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
+  const [enquiryReference, setEnquiryReference] = useState('')
+  const [files, setFiles] = useState([])
+  const [uploadError, setUploadError] = useState('')
 
-  const handleSubmit = (event) => {
+  const handleFileChange = (event) => {
+    const newFiles = Array.from(event.target.files || [])
+    const combinedFiles = [...files, ...newFiles]
+
+    const totalSize = combinedFiles.reduce(
+      (total, file) => total + file.size,
+      0
+    )
+
+    if (totalSize > 10 * 1024 * 1024) {
+      setUploadError('All images together must be 10 MB or less.')
+      event.target.value = ''
+      return
+    }
+
+    setFiles(combinedFiles)
+    setUploadError('')
+    event.target.value = ''
+  }
+
+  const removeFile = (indexToRemove) => {
+    setFiles(previous =>
+      previous.filter((_, index) => index !== indexToRemove)
+    )
+    setUploadError('')
+  }
+
+  const handleSubmit = async (event) => {
     event.preventDefault()
-    setSubmitted(true)
+
+    setLoading(true)
+    setError('')
+    setSubmitted(false)
+
+    const form = event.currentTarget
+
+    const formData = new FormData()
+
+    formData.append('customer_name', form.customerName.value)
+    formData.append('email', form.email.value)
+    formData.append('phone', form.phone.value)
+    formData.append('business_name', form.businessName.value)
+    formData.append('service', form.service.value)
+    formData.append('message', form.requirements.value)
+    formData.append('budget', form.budget.value)
+
+    files.forEach(file => {
+      formData.append('references', file)
+    })
+
+    try {
+      const response = await fetch('http://127.0.0.1:5000/api/enquiries', {
+        method: 'POST',
+        body: formData
+      })
+
+      const result = await response.json()
+
+      if (!response.ok) {
+        throw new Error(result.error || 'Could not submit your enquiry.')
+      }
+
+      setSubmitted(true)
+      setEnquiryReference(`ENQ-${result.enquiry_id}`)
+      setFiles([])
+      setUploadError('')
+      form.reset()
+
+    } catch (error) {
+      setError(error.message || 'Something went wrong. Please try again.')
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
@@ -124,14 +200,68 @@ function BusinessEnquiryForm() {
           </select>
         </div>
 
-        <button type="submit" className="business-submit">
-          Send project enquiry ↗
+        {/* Customer image uploads */}
+        <div className="form-group">
+          <label htmlFor="businessReferences">
+            Upload your images or business logo (optional)
+          </label>
+
+          <p>
+            Share your logo, product photos or design examples
+            to help us understand your project.
+          </p>
+
+          <input
+            id="businessReferences"
+            type="file"
+            accept="image/png,image/jpeg,image/webp"
+            multiple
+            onChange={handleFileChange}
+          />
+
+          <small>PNG, JPG and WebP formats. 10 MB total limit.</small>
+
+          {uploadError && (
+            <p className="form-notice" role="alert">
+              {uploadError}
+            </p>
+          )}
+
+          {files.length > 0 && (
+            <div className="selected-files">
+              <p>{files.length} image(s) selected:</p>
+
+              {files.map((file, index) => (
+                <div className="selected-file" key={`${file.name}-${index}`}>
+                  <span>{file.name}</span>
+
+                  <button
+                    type="button"
+                    onClick={() => removeFile(index)}
+                    aria-label={`Remove ${file.name}`}
+                  >
+                    Remove
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <button type="submit" className="business-submit" disabled={loading}>
+          {loading ? 'Sending enquiry...' : 'Send project enquiry ↗'}
         </button>
 
         {submitted && (
           <p className="form-notice" role="status">
-            Your enquiry form is ready. Online submission
-            will be activated once we connect the backend.
+            Your enquiry has been received successfully!
+            Your reference: {enquiryReference}
+          </p>
+        )}
+
+        {error && (
+          <p className="form-notice" role="alert">
+            {error}
           </p>
         )}
 
