@@ -12,14 +12,18 @@ function Navbar() {
       </a>
 
       <button
-        className="menu-toggle"
-        onClick={() => setMenuOpen(!menuOpen)}
-        aria-label="Toggle navigation"
-      >
-        {menuOpen ? <X /> : <Menu />}
-      </button>
-
-      <div className={`nav-links ${menuOpen ? 'active' : ''}`}>
+            className="menu-toggle"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label="Toggle navigation"
+            aria-expanded={menuOpen}
+            aria-controls="main-navigation"
+          >
+            {menuOpen ? <X /> : <Menu />}
+          </button>
+         <div
+            id="main-navigation"
+            className={`nav-links ${menuOpen ? 'active' : ''}`}
+          >
         <a href="#home" onClick={() => setMenuOpen(false)}>Home</a>
         <a href="#services" onClick={() => setMenuOpen(false)}>Services</a>
         <a href="#poster-studio" onClick={() => setMenuOpen(false)}>Poster Studio</a>

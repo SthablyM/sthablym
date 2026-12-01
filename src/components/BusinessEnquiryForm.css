@@ -103,3 +103,21 @@
     padding: 25px 20px;
   }
 }
+.business-enquiry-form input:focus,
+.business-enquiry-form select:focus,
+.business-enquiry-form textarea:focus {
+  box-shadow: 0 0 0 3px rgba(88, 125, 169, 0.12);
+}
+
+.business-submit {
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.business-submit:not(:disabled):hover {
+  transform: translateY(-2px);
+}
+
+.business-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

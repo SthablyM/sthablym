@@ -9,11 +9,6 @@
   margin: 0 auto;
 }
 
-.services-heading {
-  max-width: 700px;
-  margin-bottom: 55px;
-}
-
 .section-label {
   color: #587DA9;
   font-size: 12px;
@@ -22,14 +17,19 @@
   margin-bottom: 18px;
 }
 
-.services-heading h2 {
+.section-heading {
+  max-width: 700px;
+  margin-bottom: 55px;
+}
+
+.section-heading h2 {
   color: #101E36;
   font-size: clamp(32px, 4vw, 48px);
   line-height: 1.2;
   margin-bottom: 20px;
 }
 
-.services-heading h2 span {
+.section-heading h2 span {
   color: #587DA9;
 }
 

@@ -39,6 +39,10 @@ function BusinessEnquiryForm() {
 
   const handleSubmit = async (event) => {
     event.preventDefault()
+    if (uploadError) {
+  setError('Please resolve the image upload issue before submitting.')
+  return
+}
 
     setLoading(true)
     setError('')

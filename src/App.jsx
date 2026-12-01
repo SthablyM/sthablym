@@ -10,6 +10,8 @@ import BusinessEnquiryForm from './components/BusinessEnquiryForm'
 import AdminDashboard from './components/AdminDashboard'
 import AdminLogin from './components/AdminLogin'
 import PosterEditor from './components/PosterEditor'
+import Footer from './components/Footer'
+
 import './App.css'
 
 function App() {
@@ -17,32 +19,14 @@ function App() {
 
   const [adminUser, setAdminUser] = useState(null)
   const [checkingSession, setCheckingSession] = useState(true)
-  const handleAdminLogout = async () => {
-  try {
-    const response = await fetch(
-      'http://localhost:5000/api/admin/logout',
-      {
-        method: 'POST',
-        credentials: 'include'
-      }
-    )
 
-    if (!response.ok) {
-      throw new Error('Could not log out. Please try again.')
-    }
+  // Identify protected routes
+  const currentPath = window.location.pathname.replace(/\/+$/, '')
 
-    setAdminUser(null)
+  const isAdminRoute = currentPath === '/admin'
+  const isWorkspaceRoute = currentPath === '/workspace'
+  const isProtectedRoute = isAdminRoute || isWorkspaceRoute
 
-  } catch (error) {
-    alert(error.message)
-  }
-}
-
-const currentPath = window.location.pathname.replace(/\/+$/, '')
-
-const isAdminRoute = currentPath === '/admin'
-const isWorkspaceRoute = currentPath === '/workspace'
-const isProtectedRoute = isAdminRoute || isWorkspaceRoute
   // Check whether an administrator is already logged in
   useEffect(() => {
     if (!isProtectedRoute) {
@@ -74,32 +58,55 @@ const isProtectedRoute = isAdminRoute || isWorkspaceRoute
     checkAdminSession()
   }, [isProtectedRoute])
 
-  // Admin login screen and dashboard
+  // Administrator logout
+  const handleAdminLogout = async () => {
+    try {
+      const response = await fetch(
+        'http://localhost:5000/api/admin/logout',
+        {
+          method: 'POST',
+          credentials: 'include'
+        }
+      )
+
+      if (!response.ok) {
+        throw new Error('Could not log out. Please try again.')
+      }
+
+      setAdminUser(null)
+
+    } catch (error) {
+      alert(error.message)
+    }
+  }
+
   // Protected administrator pages
-if (isProtectedRoute) {
+  if (isProtectedRoute) {
 
-  if (checkingSession) {
+    if (checkingSession) {
+      return (
+        <div className="admin-loading">
+          Checking administrator access...
+        </div>
+      )
+    }
+
+    if (!adminUser) {
+      return (
+        <AdminLogin
+          onLogin={(username) => setAdminUser(username)}
+        />
+      )
+    }
+
+    if (isWorkspaceRoute) {
+      return <PosterEditor />
+    }
+
     return (
-      <div className="admin-loading">
-        Checking administrator access...
-      </div>
+      <AdminDashboard onLogout={handleAdminLogout} />
     )
   }
-
-  if (!adminUser) {
-    return (
-      <AdminLogin
-        onLogin={(username) => setAdminUser(username)}
-      />
-    )
-  }
-
-  if (isWorkspaceRoute) {
-    return <PosterEditor />
-  }
-
-  return <AdminDashboard onLogout={handleAdminLogout} />
-}
 
   // Normal public website
   return (
@@ -142,9 +149,11 @@ if (isProtectedRoute) {
         <CustomPosterForm selectedDesign={selectedDesign} />
 
         <BusinessEnquiryForm />
+        <Footer />
       </main>
     </>
   )
 }
 
 export default App
+
